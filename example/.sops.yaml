@@ -1,0 +1,5 @@
+creation_rules:
+  # Encrypt only the values; key names stay readable in diffs.
+  - path_regex: (^|/)secrets(\.[a-z0-9_-]+)?\.env$
+    input_type: dotenv
+    age: replace-with-your-age-public-key

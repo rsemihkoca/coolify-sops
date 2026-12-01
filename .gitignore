@@ -1,0 +1,5 @@
+/coolify-sops
+/dist/
+.coolify-sops-*
+keys.txt
+*.plain.env

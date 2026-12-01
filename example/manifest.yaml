@@ -1,0 +1,18 @@
+version: 1
+
+environments:
+  production:
+    # Name of a `coolify context` on this machine (coolify context list).
+    coolify_profile: my-server
+    applications:
+      api:
+        # Coolify application UUID (coolify app list).
+        uuid: replace-with-app-uuid
+        # Merged in order; a later file wins on duplicate keys.
+        # Files named secrets*.env are decrypted with sops, the rest read as-is.
+        sources:
+          - path: production/api/config.env
+          - path: production/api/secrets.env
+        # Keys Coolify or Docker set themselves. Never pushed, never deleted.
+        platform_owned_keys: [PORT]
+        platform_owned_prefixes: [SERVICE_FQDN_, SERVICE_URL_]
